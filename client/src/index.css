@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Luxury Color Palette */
+  --navy: oklch(0.25 0.15 260);
+  --navy-light: oklch(0.35 0.12 260);
+  --navy-dark: oklch(0.15 0.18 260);
+  --gold: oklch(0.75 0.15 80);
+  --gold-light: oklch(0.85 0.12 80);
+  --gold-dark: oklch(0.65 0.18 80);
+  --gray-luxury: oklch(0.50 0.01 0);
+  --gray-light: oklch(0.92 0.001 0);
+  --gray-dark: oklch(0.25 0.01 0);
+
+  /* Primary Colors */
+  --primary: var(--navy);
+  --primary-foreground: oklch(1 0 0);
+  --sidebar-primary: var(--navy);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  
+  /* Chart Colors */
+  --chart-1: var(--navy);
+  --chart-2: var(--navy-light);
+  --chart-3: var(--gold);
+  --chart-4: var(--gold-light);
+  --chart-5: var(--gray-luxury);
+  
+  /* Radius */
+  --radius: 0.75rem;
+  
+  /* Light Mode Colors */
+  --background: oklch(0.98 0.001 0);
+  --foreground: var(--navy-dark);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--navy-dark);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--navy-dark);
+  --secondary: var(--gold);
+  --secondary-foreground: var(--navy-dark);
+  --muted: var(--gray-light);
+  --muted-foreground: var(--gray-luxury);
+  --accent: var(--navy);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: var(--gray-light);
+  --input: var(--gray-light);
+  --ring: var(--navy);
+  --sidebar: oklch(0.99 0.001 0);
+  --sidebar-foreground: var(--navy-dark);
+  --sidebar-accent: var(--gold);
+  --sidebar-accent-foreground: var(--navy-dark);
+  --sidebar-border: var(--gray-light);
+  --sidebar-ring: var(--navy);
+}
+
+.dark {
+  /* Dark Mode Colors */
+  --primary: var(--navy-light);
+  --primary-foreground: oklch(1 0 0);
+  --sidebar-primary: var(--navy-light);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --background: var(--navy-dark);
+  --foreground: oklch(0.95 0.002 0);
+  --card: oklch(0.20 0.01 260);
+  --card-foreground: oklch(0.95 0.002 0);
+  --popover: oklch(0.20 0.01 260);
+  --popover-foreground: oklch(0.95 0.002 0);
+  --secondary: var(--gold);
+  --secondary-foreground: var(--navy-dark);
+  --muted: oklch(0.30 0.01 260);
+  --muted-foreground: oklch(0.70 0.01 0);
+  --accent: var(--navy-light);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.30 0.01 260);
+  --input: oklch(0.25 0.01 260);
+  --ring: var(--navy-light);
+  --chart-1: var(--navy-light);
+  --chart-2: var(--navy);
+  --chart-3: var(--gold);
+  --chart-4: var(--gold-light);
+  --chart-5: var(--gray-luxury);
+  --sidebar: oklch(0.18 0.01 260);
+  --sidebar-foreground: oklch(0.95 0.002 0);
+  --sidebar-accent: var(--gold);
+  --sidebar-accent-foreground: var(--navy-dark);
+  --sidebar-border: oklch(0.30 0.01 260);
+  --sidebar-ring: var(--navy-light);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    direction: rtl;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', sans-serif;
+  }
+  
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Luxury Design Components */
+  .luxury-card {
+    @apply bg-card text-card-foreground rounded-lg border border-border shadow-sm hover:shadow-lg transition-all duration-300;
+  }
+
+  .luxury-button-primary {
+    @apply px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring bg-primary text-primary-foreground hover:opacity-90 active:scale-95;
+  }
+
+  .luxury-button-secondary {
+    @apply px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring bg-secondary text-secondary-foreground hover:opacity-90 active:scale-95;
+  }
+
+  .luxury-button-outline {
+    @apply px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring border border-border bg-transparent text-foreground hover:bg-muted;
+  }
+
+  .luxury-heading-1 {
+    @apply text-4xl sm:text-5xl font-bold tracking-tight text-foreground;
+  }
+
+  .luxury-heading-2 {
+    @apply text-3xl sm:text-4xl font-bold text-foreground;
+  }
+
+  .luxury-heading-3 {
+    @apply text-2xl sm:text-3xl font-semibold text-foreground;
+  }
+
+  .luxury-heading-4 {
+    @apply text-xl sm:text-2xl font-semibold text-foreground;
+  }
+
+  .luxury-text-body {
+    @apply text-base leading-relaxed text-foreground;
+  }
+
+  .luxury-text-small {
+    @apply text-sm leading-relaxed text-muted-foreground;
+  }
+
+  /* Gradient Effects */
+  .gradient-navy-gold {
+    @apply bg-gradient-to-r from-primary via-primary-foreground to-secondary;
+  }
+
+  .gradient-subtle {
+    @apply bg-gradient-to-br from-background to-muted;
+  }
+
+  /* Luxury Shadows */
+  .shadow-luxury {
+    @apply shadow-lg shadow-primary/10;
+  }
+
+  .shadow-gold {
+    @apply shadow-lg shadow-secondary/10;
+  }
+
+  /* Divider */
+  .divider-luxury {
+    @apply h-1 bg-gradient-to-r from-transparent via-secondary to-transparent;
+  }
+
+  /* Badge Styles */
+  .badge-navy {
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary font-medium text-sm;
+  }
+
+  .badge-gold {
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-secondary/10 text-secondary font-medium text-sm;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center px-3 py-1 rounded-full bg-green-100 text-green-700 font-medium text-sm;
+  }
+
+  /* Input Styles */
+  .input-luxury {
+    @apply px-4 py-2.5 rounded-lg border border-border bg-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all;
+  }
+
+  /* Spacing Utilities */
+  .space-luxury {
+    @apply space-y-8;
+  }
+
+  .p-luxury {
+    @apply p-6 sm:p-8 lg:p-10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .transition-luxury {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Text Direction Override for LTR Elements */
+  .ltr {
+    direction: ltr;
+  }
+}
